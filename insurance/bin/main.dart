@@ -44,16 +44,14 @@ void main() {
       id: 1001,
       policyId: AppConstants.defaultAutoInsuranceId,
       claimAmount: 5000.00,
-      description: 'Vehicle collision damage',
-      status: AppConstants.claimStatusApproved,
+      status: "Approved",
       filedDate: DateTime(2024, 8, 10),
     ),
     Claim(
       id: 1002,
       policyId: AppConstants.defaultHealthInsuranceId,
       claimAmount: 2500.00,
-      description: 'Emergency room visit',
-      status: AppConstants.claimStatusProcessing,
+      status: "Processing",
       filedDate: DateTime(2024, 9, 15),
     ),
   ];
@@ -188,7 +186,6 @@ int fileNewClaim(List<Policy> policies, List<Claim> claims, int nextClaimId) {
     id: nextClaimId,
     policyId: policyId,
     claimAmount: claimAmount,
-    description: description,
     status: AppConstants.claimStatusPending,
     filedDate: DateTime.now(),
   );

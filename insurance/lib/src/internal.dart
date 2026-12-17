@@ -28,7 +28,6 @@ class Claim {
   final int id;
   final int policyId;
   final double claimAmount;
-  final String description;
   final String status; // Pending, Approved, Rejected, Processing
   final DateTime filedDate;
 
@@ -36,14 +35,13 @@ class Claim {
     required this.id,
     required this.policyId,
     required this.claimAmount,
-    required this.description,
     required this.status,
     required this.filedDate,
   });
 
   @override
   String toString() =>
-      'Claim #$id | Policy #$policyId | Amount: \$$claimAmount | Status: $description | Filed: ${filedDate.toString().split(' ')[0]}';
+      'Claim #$id | Policy #$policyId | Amount: \$$claimAmount | Status: $status | Filed: ${filedDate.toString().split(' ')[0]}';
 }
 
 /// Represents a Task in the insurance workflow
@@ -117,7 +115,9 @@ DateTime calculateRenewalDate(Policy policy) {
 /// [claimAmount] The amount being claimed
 /// Returns true if claim can be filed, false otherwise
 bool isClaimEligible(Policy policy, double claimAmount) {
-  return policy.status == 'active' && claimAmount > 0 && claimAmount <= policy.coverageAmount;
+  return policy.status == 'active' &&
+      claimAmount > 0 &&
+      claimAmount <= policy.coverageAmount;
 }
 
 /// Generates a summary of pending claims for a specific policy
@@ -137,7 +137,8 @@ List<Claim> getPolicyClaimsHistory(List<Claim> claims, int policyId) {
 double calculateTotalClaimsByPolicy(List<Claim> claims, int policyId) {
   double total = 0.0;
   for (var claim in claims) {
-    if (claim.policyId == policyId && claim.status == AppConstants.claimStatusApproved) {
+    if (claim.policyId == policyId &&
+        claim.status == AppConstants.claimStatusApproved) {
       total += claim.claimAmount;
     }
   }
