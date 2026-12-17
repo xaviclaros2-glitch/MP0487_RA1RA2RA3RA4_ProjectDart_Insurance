@@ -78,7 +78,8 @@ void main() {
     Task(
       id: 103,
       title: 'Send Renewal Notice',
-      description: 'Send annual renewal notice to policyholder for auto insurance',
+      description:
+          'Send annual renewal notice to policyholder for auto insurance',
       priority: AppConstants.taskPriorityLow,
       status: 'pending',
       dueDate: DateTime(2024, 10, 20),
@@ -219,7 +220,9 @@ void viewPendingTasks(List<Task> tasks) {
   if (tasks.isEmpty) {
     print(AppConstants.noTasksMessage);
   } else {
-    List<Task> pendingTasks = tasks.where((t) => t.status == 'pending').toList();
+    List<Task> pendingTasks = tasks
+        .where((t) => t.status == 'pending')
+        .toList();
     if (pendingTasks.isEmpty) {
       print('(All tasks are completed)');
     } else {
